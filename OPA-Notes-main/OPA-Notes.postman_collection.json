@@ -1,0 +1,69 @@
+{
+  "info": {
+    "name": "OPA Notes App",
+    "description": "Postman collection for OPA policy and Express authorization checks.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "Test OPA evaluation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"input\": {\n    \"user\": {\n      \"role\": \"admin\",\n      \"id\": 1\n    },\n    \"resource\": \"profile\",\n    \"action\": \"read\",\n    \"resource_owner_id\": 1\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8181/v1/data/auth/allow",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8181",
+          "path": ["v1", "data", "auth", "allow"]
+        }
+      }
+    },
+    {
+      "name": "Test Express /secure",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user\": {\n    \"role\": \"manager\",\n    \"id\": 2\n  },\n  \"resource\": \"reports\",\n  \"action\": \"write\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/secure",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["secure"]
+        }
+      }
+    }
+  ]
+}
